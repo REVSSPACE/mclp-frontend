@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">mclp</string>
+    <string name="title_activity_main">mclp</string>
+    <string name="package_name">com.mclp.app</string>
+    <string name="custom_url_scheme">com.mclp.app</string>
+</resources>

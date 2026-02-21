@@ -1,0 +1,30 @@
+.header-container {
+  width: 100%;
+  background-color: #f4f4f4;
+ 
+      
+}
+
+.header-content {
+  max-width: 1200px;
+    
+ border-bottom: 2px solid var(--border);
+   box-shadow: 0 2px 15px rgba(88, 52, 52, 0.05);
+     font-family: 'Montserrat', sans-serif;
+}
+
+.header-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: #1f4d2b;   /* dark green */
+
+  font-family: "Georgia", serif;
+  
+}
+
+.header-subtitle {
+  margin: 10px;
+  font-size: 18px;
+  color: #6b7c85;
+  font-family: "Segoe UI", sans-serif;
+}
