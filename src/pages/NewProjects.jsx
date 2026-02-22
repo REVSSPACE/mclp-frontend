@@ -429,6 +429,14 @@ function NewProjects() {
                     Create Project
                   </button>
                 </div>
+                                      // At the end of NewProjects component, before closing div
+                      <button 
+                        className="fab"
+                          onClick={() => setShowModal(true)}
+                          aria-label="Add new project"
+                      >
+                          +
+                     </button>
               </form>
             </div>
           </div>

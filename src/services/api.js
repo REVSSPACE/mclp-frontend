@@ -1,28 +1,24 @@
 import axios from 'axios';
 import { Capacitor } from '@capacitor/core';
 
-// Detect platform and use appropriate URL
+// Smart API URL - Production ready
 const getApiUrl = () => {
-    // Check if running on native platform
     const platform = Capacitor.getPlatform();
     
-    if (platform === 'android') {
-        // Android emulator
-        return 'http://10.0.2.2:5000/api';
-        // For real Android device, use:
-        // return 'http://192.168.0.105:5000/api';
-    } else if (platform === 'ios') {
-        // iOS simulator
-        return 'http://localhost:5000/api';
+    console.log('📱 Platform detected:', platform);
+    
+    if (platform === 'android' || platform === 'ios') {
+        // Mobile app - ALWAYS use production backend
+        return 'https://mclp-backend.onrender.com/api';
     } else {
-        // Web browser (development)
+        // Web browser - use environment variable or localhost
         return import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
     }
 };
 
 const API_URL = getApiUrl();
 
-console.log('🌐 API URL:', API_URL); // Debug log
+console.log('🌐 API URL:', API_URL);
 
 // Create axios instance
 const api = axios.create({
@@ -30,7 +26,7 @@ const api = axios.create({
     headers: {
         'Content-Type': 'application/json'
     },
-    timeout: 10000
+    timeout: 30000 // Increased for production
 });
 
 // Storage helper

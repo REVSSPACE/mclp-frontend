@@ -2,6 +2,12 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react
 import { useState, useEffect, createContext, useContext } from 'react';
 import { authService } from './services/authService';
 
+// Import mobile components
+import BottomNav from './components/BottomNav';
+import MobileHeader from './components/MobileHeader';
+
+// Import mobile CSS
+import './assets/styles/mobile.css';
 
 // Pages
 import Login from './pages/Login';
@@ -12,6 +18,7 @@ import TempHold from './pages/TempHold';
 import Completed from './pages/Completed';
 import Accounts from './pages/Accounts';
 import Documents from './pages/Documents';
+import Profile from './pages/Profile';
 
 // Create Auth Context
 const AuthContext = createContext(null);
@@ -139,28 +146,36 @@ const Layout = ({ children }) => {
     '/temp-hold': { title: 'Temporarily Hold', subtitle: 'Projects on hold' },
     '/completed': { title: 'Completed Projects', subtitle: 'Successfully delivered projects' },
     '/accounts': { title: 'Accounts', subtitle: 'Financial records and transactions' },
-    '/documents': { title: 'Important Documents', subtitle: 'Document repository' }
+    '/documents': { title: 'Important Documents', subtitle: 'Document repository' },
+    '/profile': { title: 'Profile', subtitle: 'Manage your account' }
   };
   
   const currentPage = pageInfo[location.pathname] || pageInfo['/'];
   
   return (
-    <div className="dashboard">
-      <Sidebar />
-      <main className="main-content">
-        <div className="header">
-          <div className="header-top">
-            <div>
-              <h1>{currentPage.title}</h1>
-              <div className="header-subtitle">{currentPage.subtitle}</div>
+    <>
+      {/* Desktop Layout */}
+      <div className="dashboard">
+        <Sidebar />
+        <main className="main-content">
+          <div className="header">
+            <div className="header-top">
+              <div>
+                <h1>{currentPage.title}</h1>
+                <div className="header-subtitle">{currentPage.subtitle}</div>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="content">
-          {children}
-        </div>
-      </main>
-    </div>
+          <div className="content">
+            {children}
+          </div>
+        </main>
+      </div>
+      
+      {/* Mobile Layout */}
+      <MobileHeader title={currentPage.title} />
+      <BottomNav />
+    </>
   );
 };
 
@@ -231,6 +246,14 @@ function App() {
             element={
               <PrivateRoute>
                 <Layout><Documents /></Layout>
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <PrivateRoute>
+                <Layout><Profile /></Layout>
               </PrivateRoute>
             }
           />
